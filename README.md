@@ -6,7 +6,7 @@ A personal portfolio website built with **HTML, CSS, and JavaScript** to showcas
 
 ## Features
 - **About:** background, education and a live GitHub contribution calendar.
-- **Projects:** seven projects, from an AWS IoT backend to an R Shiny app, with stack and links.
+- **Projects:** eight projects, from my senior project (Readers Realm) and an AWS IoT backend to an R Shiny app, with stack and links.
 - **Skills:** two lanes of logo tiles that drift across the screen and loop. Hover to pause; people who prefer reduced motion get a still grid.
 - **Contact:** email, location, time zone and profile links.
 - **Responsive and accessible:** works down to phone width, keyboard focus is visible, and smooth scrolling is skipped for people who prefer reduced motion.
