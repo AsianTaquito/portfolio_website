@@ -66,86 +66,57 @@
         </section>
 
         <section id="projects">
-            <h2>Projects</h2>
-
-            <article class="project featured">
-                <div class="project-head">
-                    <h3>Smart Thermostat Backend</h3>
-                    <ul class="stack" aria-label="Built with">
-                        <li>AWS IoT Core</li><li>Lambda</li><li>DynamoDB</li><li>Bedrock</li><li>CloudWatch</li><li>Arduino</li>
-                    </ul>
-                    <p class="project-note">Private repository</p>
+            <div class="section-head">
+                <h2>Projects</h2>
+                <div class="track-controls">
+                    <button class="track-btn" type="button" data-dir="-1" aria-label="Previous projects" aria-controls="project-track">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <button class="track-btn" type="button" data-dir="1" aria-label="Next projects" aria-controls="project-track">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
-                <div class="project-body">
-                    <p>An event-driven backend for an Arduino thermostat. Readings travel over MQTT through AWS IoT Core into Lambda, and DynamoDB keeps device state consistent when many writes arrive at once.</p>
-                    <ul class="highlights">
-                        <li>Designed the DynamoDB tables: conditional writes, TTLs and idempotent commands.</li>
-                        <li>Connected an AWS Bedrock model that issues climate actions on its own.</li>
-                        <li>Exposed REST APIs documented with OpenAPI.</li>
-                        <li>Added CloudWatch monitoring, retries and dead-letter queues so failures don't need a person to fix them.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="project featured" id="fgcu-map">
-                <div class="project-head">
-                    <h3>FGCU Map</h3>
-                    <ul class="stack" aria-label="Built with">
-                        <li>JavaScript</li><li>C++</li><li>Graph algorithms</li>
-                    </ul>
-                    <a class="project-link" href="https://github.com/AsianTaquito/FGCU_map" target="_blank" rel="noopener">Code on GitHub</a>
-                </div>
-                <div class="project-body">
-                    <p>Pick two buildings on the FGCU campus and get the shortest or quickest walking route, drawn on the map with turn-by-turn directions. It began as a C++ terminal program for my data structures class. I ported the routing to JavaScript so it runs in the browser.</p>
-                    <ul class="highlights">
-                        <li>42 buildings and 160 paths, routed with Dijkstra's algorithm and a priority queue.</li>
-                        <li>The source data had no coordinates, only compass directions and distances, so building positions are solved with least squares. The median path is within 16 feet of its stated length.</li>
-                        <li>Routes can be shared as links.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="project featured">
-                <div class="project-head">
-                    <h3>F1 Driver Comparison</h3>
-                    <ul class="stack" aria-label="Built with">
-                        <li>R</li><li>Shiny</li><li>dplyr</li><li>ggplot2</li>
-                    </ul>
-                    <a class="project-link" href="https://github.com/AsianTaquito/Driver-comparison" target="_blank" rel="noopener">Code on GitHub</a>
-                </div>
-                <div class="project-body">
-                    <p>A Shiny app that compares any set of Formula 1 drivers on 12 statistics, over any range of seasons from 1950 to 2026. Every rate comes with a 95% confidence interval, so a driver with a handful of races doesn't look more certain than one with hundreds.</p>
-                    <ul class="highlights">
-                        <li>Compare overall, season by season, by year of career, against teammates or by circuit.</li>
-                        <li>Exact Clopper-Pearson intervals rather than normal approximations.</li>
-                        <li>Filter the driver list by champions, race winners, team and nationality.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <h3 class="more-heading">More projects</h3>
-            <div class="project-grid">
+            </div>
+            <div class="project-track" id="project-track" role="region" aria-label="Projects, scrolls sideways" tabindex="0">
                 <article class="project">
-                    <h4>Census Income Classifier</h4>
-                    <p>Predicts whether a person earns over $50K from the UCI Adult dataset. Compares kNN, a decision tree and five neural networks on balanced metrics, because a model that always guesses the lower bracket is already 76% accurate. Results appear in a Streamlit dashboard.</p>
+                    <h3>Smart Thermostat Backend</h3>
+                    <p>An event-driven AWS backend for an Arduino thermostat. Readings flow over MQTT into Lambda, DynamoDB keeps device state consistent, and a Bedrock model takes climate actions on its own.</p>
+                    <ul class="stack" aria-label="Built with"><li>AWS IoT Core</li><li>Lambda</li><li>DynamoDB</li><li>Bedrock</li></ul>
+                    <p class="project-note">Private repository</p>
+                </article>
+                <article class="project">
+                    <h3>FGCU Map</h3>
+                    <p>Pick two buildings on the FGCU campus and get the shortest or quickest walking route, with turn-by-turn directions. It started as a C++ class project and now runs in the browser.</p>
+                    <ul class="stack" aria-label="Built with"><li>JavaScript</li><li>C++</li></ul>
+                    <a class="project-link" href="https://github.com/AsianTaquito/FGCU_map" target="_blank" rel="noopener">Code on GitHub</a>
+                </article>
+                <article class="project">
+                    <h3>F1 Driver Comparison</h3>
+                    <p>Compares Formula 1 drivers on 12 statistics across any seasons since 1950, by season, teammate or circuit. Every rate has a 95% confidence interval, so small samples don't mislead.</p>
+                    <ul class="stack" aria-label="Built with"><li>R</li><li>Shiny</li><li>dplyr</li><li>ggplot2</li></ul>
+                    <a class="project-link" href="https://github.com/AsianTaquito/Driver-comparison" target="_blank" rel="noopener">Code on GitHub</a>
+                </article>
+                <article class="project">
+                    <h3>Census Income Classifier</h3>
+                    <p>Predicts whether a person earns over $50K from UCI census data. Benchmarks kNN, a decision tree and five neural networks on balanced metrics, since always guessing low is 76% accurate.</p>
                     <ul class="stack" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>pandas</li><li>Streamlit</li></ul>
                     <a class="project-link" href="https://github.com/AsianTaquito/census_data_project" target="_blank" rel="noopener">Code on GitHub</a>
                 </article>
                 <article class="project">
-                    <h4>Crunchyroll Test Suite</h4>
-                    <p>40 end-to-end UI tests across 8 areas of crunchyroll.com, from login and search to video playback, all in one shared Chrome session. Saved session cookies get past the CAPTCHA after the first run.</p>
+                    <h3>Crunchyroll Test Suite</h3>
+                    <p>40 end-to-end UI tests across 8 areas of crunchyroll.com, from login and search to video playback, in one shared Chrome session. Saved cookies get past the CAPTCHA after the first run.</p>
                     <ul class="stack" aria-label="Built with"><li>Java</li><li>Selenium</li><li>TestNG</li><li>Maven</li></ul>
                     <a class="project-link" href="https://github.com/AsianTaquito/crunchyroll-test" target="_blank" rel="noopener">Code on GitHub</a>
                 </article>
                 <article class="project">
-                    <h4>Zonta Club of Naples Website</h4>
+                    <h3>Zonta Club of Naples Website</h3>
                     <p>A mock website for a local nonprofit, with rotating header images, upcoming events pulled from Google Calendar, and a shopping cart saved in the browser.</p>
                     <ul class="stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Calendar API</li></ul>
                     <a class="project-link" href="https://github.com/AsianTaquito/Zonta-club-website" target="_blank" rel="noopener">Code on GitHub</a>
                 </article>
                 <article class="project">
-                    <h4>This Portfolio</h4>
-                    <p>Handwritten HTML, CSS and JavaScript with no framework, responsive down to phone width and usable with a keyboard alone.</p>
+                    <h3>This Portfolio</h3>
+                    <p>Handwritten HTML, CSS and JavaScript with no framework, responsive and usable with a keyboard alone.</p>
                     <ul class="stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                     <a class="project-link" href="https://github.com/AsianTaquito/portfolio_website" target="_blank" rel="noopener">Code on GitHub</a>
                 </article>
