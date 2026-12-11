@@ -76,6 +76,16 @@ main > section {
     padding: clamp(4rem, 10vw, 7rem) var(--gutter);
 }
 main > section + section { border-top: 1px solid var(--line); }
+/* About sits right under the nav and should fit on one screen, calendar included. */
+#about {
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* equal space above and below, between the two rules */
+    padding-block: 1.5rem;
+}
+#about h2 { margin-bottom: 1.5rem; }
 
 h2 {
     font-size: clamp(2rem, 5vw, 2.75rem);
@@ -126,42 +136,41 @@ h2 {
 /* About */
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(14rem, 22rem) 1fr;
+    grid-template-columns: minmax(12rem, 19rem) 1fr;
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
 }
-.portrait img { border-radius: 1rem; width: 100%; }
+/* Cropped wider than the source so the photo grows without making the section taller. */
+.portrait img { border-radius: 1rem; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 60%; }
 .portrait figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
 .about-text { max-width: 38rem; }
-.about-text > p + p { margin-top: 1.1em; }
+.about-text > p + p { margin-top: .9em; }
 
 .facts {
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: start;
     gap: 1.5rem 2.5rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--line);
 }
 dt { color: var(--muted); font-size: .875rem; }
 dd { font-weight: 700; }
 
 .github-calendar-container {
-    margin-top: 4rem;
-    padding: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
     border: 1px solid var(--line);
     border-radius: 1rem;
 }
-.github-calendar-container h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+.github-calendar-container h3 { font-size: 1.25rem; margin-bottom: .5rem; }
 .github-calendar-container h3 a { text-decoration: none; }
 .github-calendar-container .calendar { border: none; color: var(--muted); font-size: .875rem; min-height: 8rem; }
 .github-calendar-container svg text { fill: var(--muted); }
 .github-calendar-container .contrib-footer,
 .github-calendar-container .contrib-legend { color: var(--muted); }
 .github-calendar-container .contrib-footer a { color: var(--muted); }
-/* Seafoam ramp for contribution levels; the library's own colors are green.
-   GitHub's markup has used both <rect> and <td> cells, so match either. */
 .github-calendar-container [data-level='0'] { fill: var(--panel) !important; background-color: var(--panel) !important; }
 .github-calendar-container [data-level='1'] { fill: #375166 !important; background-color: #375166 !important; }
 .github-calendar-container [data-level='2'] { fill: #437A82 !important; background-color: #437A82 !important; }
