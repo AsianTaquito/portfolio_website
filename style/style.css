@@ -73,14 +73,15 @@ h1, h2, h3, h4 {
 .site-nav ul a:hover { color: var(--text); }
 
 /* Sections */
+main { overflow-x: clip; } /* the skills river runs to the window edges */
 main > section {
     max-width: var(--wrap);
     margin: 0 auto;
     padding: clamp(4rem, 10vw, 7rem) var(--gutter);
 }
 main > section + section { border-top: 1px solid var(--line); }
-/* About and Projects each fill one screen under the nav, content centered between the rules. */
-#about, #projects {
+/* About, Projects and Skills each fill one screen under the nav, content centered between the rules. */
+#about, #projects, #skills {
     min-height: calc(100vh - var(--nav-h));
     min-height: calc(100svh - var(--nav-h));
     display: flex;
@@ -88,7 +89,9 @@ main > section + section { border-top: 1px solid var(--line); }
     justify-content: center;
     padding-block: 1.5rem;
 }
-#about h2 { margin-bottom: 1.5rem; }
+#about h2, #skills h2 { margin-bottom: 1.5rem; }
+/* A little more room below than above, so the river reads as centered rather than low. */
+#skills { padding-block: 1.5rem 2.5rem; }
 
 h2 {
     font-size: clamp(2rem, 3.5vw, 3.25rem);
@@ -267,19 +270,55 @@ dd { font-weight: 700; font-size: 1.125rem; }
 .project h3 + p { color: var(--muted); flex: 1; font-size: .9375rem; line-height: 1.5; }
 .project .project-link { align-self: flex-start; }
 
-/* Skills */
-.skill-groups {
+/* Skills: three lanes of logo tiles drifting right across the full window and looping.
+   Each lane holds two identical halves; shifting by exactly one half makes the loop seamless. */
+.river {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3rem;
+    gap: 1rem;
+    margin-inline: calc(50% - 50vw);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
-.skill-groups h3 {
-    font-size: 1.375rem;
-    padding-bottom: .75rem;
-    margin-bottom: .75rem;
-    border-bottom: 2px solid var(--accent);
+.lane {
+    display: flex;
+    width: max-content;
+    animation: river var(--dur) linear infinite;
 }
-.skill-groups li { padding: .35rem 0; font-size: 1.125rem; color: var(--muted); }
+.river:hover .lane { animation-play-state: paused; }
+@keyframes river {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+.skill {
+    flex: none;
+    width: 10.5rem;
+    height: 9.5rem;
+    margin-right: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    /* Barely-there tiles so the logos look like they float on the page. */
+    background: rgb(255 255 255 / .025);
+    border: 1px solid rgb(255 255 255 / .05);
+    border-radius: .9rem;
+}
+.skill img { width: auto; height: 4.25rem; max-width: 5.25rem; object-fit: contain; }
+.skill span:last-child { font-size: 1.0625rem; }
+.mono {
+    width: 4.25rem; height: 4.25rem;
+    display: grid; place-items: center;
+    border: 1.5px solid var(--accent);
+    border-radius: .75rem;
+    color: var(--accent);
+    font: 700 1.5rem var(--display);
+}
+/* Without motion, the lanes become a still grid of each skill once. */
+@media (prefers-reduced-motion: reduce) {
+    .river { margin-inline: 0; mask-image: none; }
+    .lane { width: auto; flex-wrap: wrap; gap: 1.25rem 0; animation: none; }
+    .skill[aria-hidden] { display: none; }
+}
 
 /* Contact */
 .contact-lede { max-width: 40rem; font-size: 1.25rem; }
@@ -343,7 +382,6 @@ dd { font-weight: 700; font-size: 1.125rem; }
     .portrait { grid-row: auto; contain: none; }
     .project-track { grid-auto-columns: 20rem; }
     .portrait { max-width: 20rem; }
-    .skill-groups { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* Phone */
@@ -352,6 +390,5 @@ dd { font-weight: 700; font-size: 1.125rem; }
     .site-nav { justify-content: center; }
     .facts, .contact-facts { grid-template-columns: 1fr; }
     .project-track { grid-auto-columns: 80vw; }
-    .skill-groups { grid-template-columns: 1fr; }
     .scroll-btn { right: 1rem; bottom: 1rem; }
 }
