@@ -1,4 +1,4 @@
-/* Palette: deep aubergine, seafoam route highlight. */
+/* Palette: deep purple, seafoam accent. */
 :root {
     --bg: #2a0235;
     --panel: #271D42;
@@ -116,51 +116,12 @@ h2 {
 .btn-ghost { color: var(--accent); }
 .btn-ghost:hover { background: var(--accent); color: var(--accent-ink); }
 
-/* Route graph: the one animated moment on the page. */
-.hero-graph { max-width: 30rem; justify-self: end; width: 100%; }
-.hero-graph figcaption { margin-top: .75rem; font-size: .9375rem; color: var(--muted); }
-
-.route line { stroke: var(--line-strong); stroke-width: 1.5; }
-.route text {
-    font: 700 13px var(--body);
-    fill: var(--muted);
-    text-anchor: middle;
-    paint-order: stroke;
-    stroke: var(--bg);
-    stroke-width: 5px;
+.hero-photo {
+    justify-self: end;
+    width: 100%;
+    max-width: 26rem;
+    border-radius: 1rem;
 }
-.route text.hot { fill: var(--accent); }
-.route .path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-.route circle { fill: var(--bg); stroke: var(--line-strong); stroke-width: 2; }
-.route circle.on, .route circle.end { fill: var(--accent); stroke: var(--accent); }
-.route circle.end { stroke-width: 4; stroke-opacity: .35; }
-
-@media (prefers-reduced-motion: no-preference) {
-    .route { --draw: 1.8s; --delay: .5s; }
-    .route .path {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-        animation: draw var(--draw) linear var(--delay) forwards;
-    }
-    .route circle.on, .route circle.end {
-        fill: var(--bg);
-        stroke: var(--line-strong);
-        animation: light 250ms ease-out calc(var(--delay) + var(--t) * var(--draw)) forwards;
-    }
-    .route text.hot {
-        fill: var(--muted);
-        animation: label 400ms ease-out calc(var(--delay) + var(--draw)) forwards;
-    }
-}
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes light { to { fill: var(--accent); stroke: var(--accent); } }
-@keyframes label { to { fill: var(--accent); } }
 
 /* About */
 .about-grid {
@@ -169,7 +130,8 @@ h2 {
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
 }
-.portrait { border-radius: 1rem; width: 100%; }
+.portrait img { border-radius: 1rem; width: 100%; }
+.portrait figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
 .about-text { max-width: 38rem; }
 .about-text > p + p { margin-top: 1.1em; }
 
@@ -184,16 +146,6 @@ h2 {
 }
 dt { color: var(--muted); font-size: .875rem; }
 dd { font-weight: 700; }
-
-.garage {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: 1rem;
-    align-items: center;
-    margin-top: 2.5rem;
-}
-.garage img { border-radius: .5rem; }
-.garage figcaption { color: var(--muted); font-size: .9375rem; }
 
 .github-calendar-container {
     margin-top: 4rem;
@@ -336,7 +288,7 @@ dd { font-weight: 700; }
 /* Tablet */
 @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; min-height: 0; }
-    .hero-graph { justify-self: start; max-width: 26rem; }
+    .hero-photo { justify-self: start; max-width: 22rem; }
     .about-grid, .featured { grid-template-columns: 1fr; }
     .portrait { max-width: 20rem; }
     .skill-groups { grid-template-columns: repeat(2, 1fr); }

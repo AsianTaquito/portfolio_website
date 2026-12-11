@@ -38,48 +38,18 @@
                 </div>
                 <p class="status">Looking for internships and new-grad roles in backend, frontend and data.</p>
             </div>
-            <figure class="hero-graph">
-                <svg class="route" viewBox="0 0 480 420" role="img" aria-labelledby="route-title">
-                    <title id="route-title">A weighted graph. The highlighted route, with a total weight of 50, is the shortest path between the two corner nodes.</title>
-                    <g class="edges">
-                        <line x1="40" y1="330" x2="120" y2="210"/><text x="80" y="264">14</text>
-                        <line x1="40" y1="330" x2="150" y2="360"/><text x="95" y="339" class="hot">11</text>
-                        <line x1="120" y1="210" x2="250" y2="270"/><text x="185" y="234">14</text>
-                        <line x1="150" y1="360" x2="250" y2="270"/><text x="200" y="309" class="hot">13</text>
-                        <line x1="150" y1="360" x2="330" y2="370"/><text x="240" y="359">18</text>
-                        <line x1="230" y1="120" x2="340" y2="190"/><text x="285" y="149">13</text>
-                        <line x1="230" y1="120" x2="410" y2="70"/><text x="320" y="89">19</text>
-                        <line x1="250" y1="270" x2="340" y2="190"/><text x="295" y="224" class="hot">12</text>
-                        <line x1="250" y1="270" x2="330" y2="370"/><text x="290" y="314">13</text>
-                        <line x1="330" y1="370" x2="440" y2="290"/><text x="385" y="324">14</text>
-                        <line x1="340" y1="190" x2="440" y2="290"/><text x="390" y="234">14</text>
-                        <line x1="340" y1="190" x2="410" y2="70"/><text x="375" y="124" class="hot">14</text>
-                        <line x1="410" y1="70" x2="440" y2="290"/><text x="425" y="174">22</text>
-                        <line x1="120" y1="210" x2="150" y2="360"/><text x="135" y="279">15</text>
-                    </g>
-                    <polyline class="path" points="40,330 150,360 250,270 340,190 410,70" pathLength="1"/>
-                    <g class="nodes">
-                        <circle cx="40" cy="330" r="9" class="end" style="--t:0"/>
-                        <circle cx="120" cy="210" r="6"/>
-                        <circle cx="150" cy="360" r="6" class="on" style="--t:0.22"/>
-                        <circle cx="230" cy="120" r="6"/>
-                        <circle cx="250" cy="270" r="6" class="on" style="--t:0.48"/>
-                        <circle cx="330" cy="370" r="6"/>
-                        <circle cx="340" cy="190" r="6" class="on" style="--t:0.72"/>
-                        <circle cx="410" cy="70" r="9" class="end" style="--t:1"/>
-                        <circle cx="440" cy="290" r="6"/>
-                    </g>
-                </svg>
-                <figcaption>Dijkstra's shortest path, the algorithm behind my <a href="#fgcu-map">FGCU Map</a>.</figcaption>
-            </figure>
+            <img class="hero-photo" src="assets/headshot.JPG" width="720" height="900" fetchpriority="high" alt="Sebastian Asiatico, smiling, on a city street at night">
         </section>
 
         <section id="about">
             <h2>About</h2>
             <div class="about-grid">
-                <img class="portrait" src="assets/headshot.JPG" width="720" height="900" alt="Sebastian Asiatico, smiling, on a city street at night">
+                <figure class="portrait">
+                    <img src="assets/about_pic.jpg" width="608" height="640" loading="lazy" alt="Sebastian crouching in front of a car with its front bumper removed in a home garage">
+                    <figcaption>Away from the keyboard I'm usually in the garage with my car in pieces.</figcaption>
+                </figure>
                 <div class="about-text">
-                    <p>I'm a software engineering student at Florida Gulf Coast University. Most of what I build lives behind the interface: event pipelines, data models, routing algorithms and the test suites that check them.</p>
+                    <p>I'm a software engineering student at Florida Gulf Coast University. Most of what I build lives behind the interface: event pipelines, data models and the test suites that check them.</p>
                     <p>Lately that has meant a serverless AWS backend for a smart thermostat, a campus map that started as a C++ class assignment, and an R app for comparing Formula 1 drivers across seven decades of results.</p>
                     <p>I'm looking for a team where I can work on backend, frontend or data problems and keep learning from people who have shipped more than I have.</p>
                     <dl class="facts">
@@ -87,10 +57,6 @@
                         <div><dt>Graduating</dt><dd>Spring 2027</dd></div>
                         <div><dt>Based in</dt><dd>Southwest Florida, open to remote</dd></div>
                     </dl>
-                    <figure class="garage">
-                        <img src="assets/about_pic.jpg" width="608" height="640" loading="lazy" alt="Sebastian crouching in front of a car with its front bumper removed in a home garage">
-                        <figcaption>Away from the keyboard I'm usually in the garage with my car in pieces.</figcaption>
-                    </figure>
                 </div>
             </div>
 
@@ -180,7 +146,7 @@
                 </article>
                 <article class="project">
                     <h4>This Portfolio</h4>
-                    <p>Handwritten HTML, CSS and JavaScript with no framework. The graph at the top is generated by a script that runs Dijkstra's algorithm, so the highlighted route really is the shortest.</p>
+                    <p>Handwritten HTML, CSS and JavaScript with no framework, responsive down to phone width and usable with a keyboard alone.</p>
                     <ul class="stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                     <a class="project-link" href="https://github.com/AsianTaquito/portfolio_website" target="_blank" rel="noopener">Code on GitHub</a>
                 </article>
