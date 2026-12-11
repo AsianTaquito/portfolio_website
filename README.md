@@ -5,11 +5,12 @@ A personal portfolio website built with **HTML, CSS, and JavaScript** to showcas
 ---
 
 ## Features
-- **About Me:** Introduction and background information.  
-- **Projects Section:** Highlights of personal and academic projects with descriptions and links.  
-- **Skills Section:** Overview of programming languages, tools, and technologies I’m familiar with.  
-- **Contact Links:** Direct access to my GitHub and LinkedIn profiles.  
-- **Responsive Design (in progress):** Ensures usability across desktop and mobile devices.
+- **Hero graph:** a weighted graph whose shortest path draws itself on load. The route is computed with Dijkstra's algorithm, not hand-picked.
+- **About:** background, education and a live GitHub contribution calendar.
+- **Projects:** seven projects, from an AWS IoT backend to an R Shiny app, with stack and links.
+- **Skills:** languages, cloud, data and testing tools.
+- **Contact:** email, location, time zone and profile links.
+- **Responsive and accessible:** works down to phone width, keyboard focus is visible, and the animation is skipped for people who prefer reduced motion.
 
 ---
 
@@ -20,22 +21,10 @@ A personal portfolio website built with **HTML, CSS, and JavaScript** to showcas
 
 ---
 
-## Project Status
-Currently a **work in progress**
-
----
-
-## Future Enhancements
-- Improved mobile responsiveness  
-- Light mode toggle 
-- Additional project showcases
-
----
-
 ## Contact
 **Author:** Sebastian Asiatico  
 **GitHub:** [AsianTaquito](https://github.com/AsianTaquito)  
-**LinkedIn:** [Sebastian Asiatico](www.linkedin.com/in/asian-taquito99)
+**LinkedIn:** [Sebastian Asiatico](https://www.linkedin.com/in/asian-taquito99)
 
 
 ---
